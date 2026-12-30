@@ -168,3 +168,69 @@ The installation script was inspired by:
 Author: Kai Zheng
 
 contact Kaifan.zheng@mail.mcgill.ca if there any question or suggestion 
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------
+# WireGuard Monitor
+
+A lightweight web dashboard for monitoring a WireGuard VPN on Ubuntu.
+
+## Features
+
+- Connected device activity and last handshake
+- Data usage per device (GB)
+- Live upload and download speeds (Mbps)
+- Automatic refresh every 5 seconds
+- Saved usage statistics across reboots
+
+## Installation
+
+Download and extract the project, then run:
+
+```bash
+cd wireguard-monitor
+sudo bash install.sh
+```
+
+Open [http://localhost:8765](http://localhost:8765) on your Ubuntu server.
+
+The application starts automatically when Ubuntu boots.
+
+## Device Names
+
+Edit:
+
+```bash
+sudo nano /etc/wg-monitor/devices.json
+```
+
+Example:
+
+```json
+{
+  "10.8.0.2": "iPhone",
+  "10.8.0.3": "Windows PC"
+}
+```
+
+Each device needs its own WireGuard configuration and VPN IP.
+
+## Useful Commands
+
+| Operation | Command |
+|---|---|
+| Check status | `systemctl status wg-monitor-collector wg-monitor-web` |
+| Restart | `sudo systemctl restart wg-monitor-collector wg-monitor-web` |
+| View logs | `sudo journalctl -u wg-monitor-collector -u wg-monitor-web -f` |
+| Check auto-start | `systemctl is-enabled wg-monitor-collector wg-monitor-web` |
+
+## Notes
+
+- Requires Ubuntu, Python 3 and an existing WireGuard interface (`wg0`).
+- Device activity is estimated from handshakes. Speeds show actual traffic, not maximum bandwidth.
+- The dashboard is local-only and does not change your VPN configuration. For remote access, use an authorized SSH tunnel; do not expose port 8765 publicly.
+
